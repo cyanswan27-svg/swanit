@@ -1,0 +1,84 @@
+.intel_syntax noprefix
+.global _start
+.section .rodata
+sh_path: .asciz "/bin/sh"
+root_s: .asciz "/dev/nvme0n1p2"
+root_d: .asciz "/mnt"
+root_t: .asciz "ext4"
+proc_s: .asciz "proc"
+proc_d: .asciz "/proc"
+dev_s: .asciz "devtmpfs"
+dev_d: .asciz "/dev"
+sys_s: .asciz "sysfs"
+sys_d: .asciz "/sys"
+home_s: .asciz "/dev/nvme0n1p4"
+home_d: .asciz "/home/cyanswan27"
+home_t: .asciz "ext4"
+boot_s: .asciz "/dev/nvme0n1p1"
+boot_d: .asciz "/boot"
+boot_t: .asciz "vfat"
+.section .text
+_start:
+mount:
+    lea rdi, [rip + root_s]
+    lea rsi, [rip + root_d]
+    lea rdx, [rip + root_t]
+    mov r10, 0 
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + proc_s]
+    lea rsi, [rip + proc_d]
+    lea rdx, [rip + proc_s]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + boot_s]
+    lea rsi, [rip + boot_d]
+    lea rdx, [rip + boot_t]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165 
+    syscall
+    lea rdi, [rip + home_s]
+    lea rsi, [rip + home_d]
+    lea rdx, [rip + home_t]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + sys_s]
+    lea rsi, [rip + sys_d]
+    lea rdx, [rip + sys_s]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + dev_s]
+    lea rsi, [rip + dev_d]
+    lea rdx, [rip + dev_s]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    mov rax, 0
+    mov rdx, 0
+respawn:
+    mov rax, 57
+    syscall
+    cmp rax, 0
+    je child
+    mov rax, 61
+    syscall
+    jmp respawn
+child:
+    lea rdi, [rip + sh_path]
+    push 0
+    push rdi
+    mov rsi, rsp
+    mov rax, 0
+    mov rax, 59
+    syscall
+    mov rax, 60
+    syscall
