@@ -64,6 +64,11 @@ mount:
     syscall
     mov rax, 0
     mov rdx, 0
+    mov rdi, -1 
+    mov rsi, 0
+    mov rdx, 0
+    mov r10, 0
+    
 respawn:
     mov rax, 57
     syscall
@@ -77,7 +82,7 @@ child:
     push 0
     push rdi
     mov rsi, rsp
-    mov rax, 0
+    mov rdx, 0
     mov rax, 59
     syscall
     mov rax, 60
