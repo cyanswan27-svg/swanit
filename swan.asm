@@ -1,6 +1,7 @@
 .intel_syntax noprefix
 .global _start
 .section .rodata
+msg: .ascii "booting \n"
 sh_path: .asciz "/bin/sh"
 root_s: .asciz "/dev/nvme0n1p2"
 root_d: .asciz "/mnt"
@@ -19,6 +20,11 @@ boot_d: .asciz "/boot"
 boot_t: .asciz "vfat"
 .section .text
 _start:
+    mov rax, 1
+    mov rdi, 1
+    mov rdx, 9
+    lea rsi, [rip + msg]
+    syscall
 mount:
     lea rdi, [rip + root_s]
     lea rsi, [rip + root_d]
