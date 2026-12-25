@@ -2,6 +2,8 @@
 .global _start
 .section .rodata
 msg: .ascii "booting \n"
+run: .asciz "tmpfs"
+run_d: .asciz "/run"
 process: .asciz "/dev/tty1"
 getty: .asciz "/sbin/agetty"
 first: .asciz "--noclear"
@@ -63,6 +65,13 @@ mount:
     lea rdx, [rip + devpts]
     mov r10, 0
     mov r8 , 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + run]
+    lea rsi, [rip + run_d]
+    lea rdx, [rip + run]
+    mov r10, 0
+    mov r8, 0
     mov rax, 165
     syscall
     lea rdi, [rip + root_s]
