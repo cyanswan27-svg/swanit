@@ -107,11 +107,16 @@ respawn:
     syscall
     cmp rax, 0
     je child
+    mov r13, rax
+wait:
+    mov rdi, -1
     mov rsi, 0
     mov rdx, 0
     mov r10, 0
     mov rax, 61
     syscall
+    cmp rax, r13
+    jne wait
     jmp respawn
 child:
     mov rax, 112
@@ -121,10 +126,26 @@ child:
     mov rdx, 0
     mov rax, 2 
     syscall
-    mov rdi, rax
+    mov r8, rax
+    mov rdi, r8
     mov rsi, 0x540E
     mov rdx, 1
     mov rax, 16
+    syscall
+    mov rdi, r8
+    mov rsi, 0
+    mov rax, 33
+    syscall
+    mov rdi, r8
+    mov rsi, 1
+    mov rax, 33
+    syscall
+    mov rdi, r8
+    mov rsi, 2
+    mov rax, 33
+    syscall
+    mov rdi, r8
+    mov rax, 3
     syscall
     lea rdi, [rip + getty]
     lea r10, [rip + first]
