@@ -3,8 +3,10 @@
 .section .rodata
 msg: .ascii "booting \n"
 sh_path: .asciz "/bin/sh"
+devpts: .asciz "devpts"
+devpts_d: .asciz "/dev/pts"
 root_s: .asciz "/dev/nvme0n1p2"
-root_d: .asciz "/mnt"
+root_d: .asciz "/"
 root_t: .asciz "ext4"
 proc_s: .asciz "proc"
 proc_d: .asciz "/proc"
@@ -26,10 +28,10 @@ _start:
     lea rsi, [rip + msg]
     syscall
 mount:
-    lea rdi, [rip + root_s]
-    lea rsi, [rip + root_d]
-    lea rdx, [rip + root_t]
-    mov r10, 0 
+    lea rdi, [rip + dev_s]
+    lea rsi, [rip + dev_d]
+    lea rdx, [rip + dev_s]
+    mov r10, 0
     mov r8, 0
     mov rax, 165
     syscall
@@ -37,6 +39,31 @@ mount:
     lea rsi, [rip + proc_d]
     lea rdx, [rip + proc_s]
     mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + sys_s]
+    lea rsi, [rip + sys_d]
+    lea rdx, [rip + sys_s]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + devpts_d]
+    mov rsi, 493
+    mov rax, 83
+    syscall
+    lea rdi, [rip + devpts]
+    lea rsi, [rip + devpts_d]
+    lea rdx, [rip + devpts]
+    mov r10, 0
+    mov r8 , 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + root_s]
+    lea rsi, [rip + root_d]
+    lea rdx, [rip + root_t]
+    mov r10, 32 
     mov r8, 0
     mov rax, 165
     syscall
@@ -54,20 +81,6 @@ mount:
     mov r8, 0
     mov rax, 165
     syscall
-    lea rdi, [rip + sys_s]
-    lea rsi, [rip + sys_d]
-    lea rdx, [rip + sys_s]
-    mov r10, 0
-    mov r8, 0
-    mov rax, 165
-    syscall
-    lea rdi, [rip + dev_s]
-    lea rsi, [rip + dev_d]
-    lea rdx, [rip + dev_s]
-    mov r10, 0
-    mov r8, 0
-    mov rax, 165
-    syscall
     mov rax, 0
     mov rdx, 0
     mov rdi, -1 
@@ -80,6 +93,9 @@ respawn:
     syscall
     cmp rax, 0
     je child
+    mov rsi, 0
+    mov rdx, 0
+    mov r10, 0
     mov rax, 61
     syscall
     jmp respawn
