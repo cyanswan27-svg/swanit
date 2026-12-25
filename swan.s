@@ -2,6 +2,10 @@
 .global _start
 .section .rodata
 msg: .ascii "booting \n"
+getty: .asciz "/sbin/agetty"
+first: .asciz "--noclear"
+second: .asciz "tty1"
+third: .asciz "linux"
 sh_path: .asciz "/bin/sh"
 devpts: .asciz "devpts"
 devpts_d: .asciz "/dev/pts"
@@ -100,6 +104,19 @@ respawn:
     syscall
     jmp respawn
 child:
+    lea rdi, [rip + getty]
+    lea r10, [rip + first]
+    lea r11, [rip + second]
+    lea r12, [rip + third]
+    push 0
+    push r12
+    push r11
+    push r10
+    push rdi
+    mov rsi, rsp
+    mov rdx, 0
+    mov rax, 59
+    syscall
     lea rdi, [rip + sh_path]
     push 0
     push rdi
