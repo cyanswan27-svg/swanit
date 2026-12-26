@@ -6,7 +6,7 @@ int main (int argc, char **argv){
         return 0;
     }
     char proc[256];
-    if (scanf("%255s", pric) == 1) {
+    if (scanf("%255s", proc) == 1) {
         char *args[] = {proc, NULL};
         cygnet(args);
     }
