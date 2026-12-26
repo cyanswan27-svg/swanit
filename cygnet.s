@@ -27,10 +27,8 @@ loop:
     jmp loop
 
 child:
-    mov rdi, r12
-    push 0
-    push rdi
-    mov rsi, rsp
+    mov rdi, [r12]
+    mov rsi, r12
     mov rdx, 0
     mov rax, 59
     syscall

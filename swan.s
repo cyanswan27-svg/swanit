@@ -4,6 +4,7 @@
 msg: .ascii "booting \n"
 run: .asciz "tmpfs"
 run_d: .asciz "/run"
+shm: .asciz "/dev/shm"
 process: .asciz "/dev/tty1"
 getty: .asciz "/sbin/agetty"
 first: .asciz "--noclear"
@@ -69,6 +70,17 @@ mount:
     syscall
     lea rdi, [rip + run]
     lea rsi, [rip + run_d]
+    lea rdx, [rip + run]
+    mov r10, 0
+    mov r8, 0
+    mov rax, 165
+    syscall
+    lea rdi, [rip + shm]
+    mov rsi, 1023
+    mov rax, 83
+    syscall
+    lea rdi, [rip + run]
+    lea rsi, [rip + shm]
     lea rdx, [rip + run]
     mov r10, 0
     mov r8, 0
