@@ -28,6 +28,9 @@ home_t: .asciz "ext4"
 boot_s: .asciz "/dev/nvme0n1p1"
 boot_d: .asciz "/boot"
 boot_t: .asciz "vfat"
+.align 8
+getty_argv: .quad getty, first, second, third, 0
+sh_argv: .quad sh_path, 0
 .section .text
 _start:
     mov rax, 1
@@ -160,22 +163,12 @@ child:
     mov rax, 3
     syscall
     lea rdi, [rip + getty]
-    lea r10, [rip + first]
-    lea r11, [rip + second]
-    lea r12, [rip + third]
-    push 0
-    push r12
-    push r11
-    push r10
-    push rdi
-    mov rsi, rsp
+    lea rsi, [rip + getty_argv]
     mov rdx, 0
     mov rax, 59
     syscall
     lea rdi, [rip + sh_path]
-    push 0
-    push rdi
-    mov rsi, rsp
+    lea rsi, [rip + sh_argv]
     mov rdx, 0
     mov rax, 59
     syscall
